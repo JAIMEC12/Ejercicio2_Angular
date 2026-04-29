@@ -1,0 +1,40 @@
+<main>
+  <section>
+    <h3>Busqueda</h3>
+    <input [(ngModel)]="busqueda" type="text" placeholder="Buscar..." />
+    <p>{{ busqueda }}</p>
+  </section>
+  <section>
+    <div>
+      <h3>Mis materias</h3>
+    </div>
+    <ul>
+      @for (materia of materias; track $index) {
+        <li>
+          <p
+            [ngClass]="{ aprobado: materia.aprobada == true, reprobado: materia.aprobada == false }"
+          >
+            {{ materia.nombre }} - {{ materia.creditos }} creditos
+          </p>
+        </li>
+      } @empty {
+        <li>No hay materias registradas</li>
+      }
+    </ul>
+  </section>
+  <section>
+    <div>
+      <h3>Creditos Acumulados</h3>
+    </div>
+    <progress
+      value="{{ creditos }}"
+      max="120"
+      [style.accent-color]="getPercentage() < 40 ? 'red' : getPercentage() < 70 ? 'orange' : 'green'"
+    ></progress>
+    <p>{{ creditos }} / 120 creditos ({{ getPercentage() }}%)</p>
+    <div>
+      <button (click)="add()">+10 creditos</button>
+      <button (click)="substract()">-10 creditos</button>
+    </div>
+  </section>
+</main>

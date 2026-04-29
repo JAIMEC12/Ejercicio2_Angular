@@ -1,0 +1,9 @@
+<footer>
+  <p>Anio {{ anio_actual }}</p>
+  <button (click)="showCopyright()">Mostrar copyright</button>
+  @if (mensaje != '' && activo) {
+    <div>
+      <p>{{ mensaje }}</p>
+    </div>
+  }
+</footer>
